@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitación a la Alborada</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .card {
+      background: #ffffffdd;
+      color: #111;
+      padding: 40px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      max-width: 450px;
+      width: 90%;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    p {
+      margin-bottom: 20px;
+    }
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .accept {
+      background: #16a34a;
+      color: white;
+    }
+    .reject {
+      background: #ef4444;
+      color: white;
+      position: relative;
+    }
+    /* Confeti */
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1000;
+    }
+    .confetti-piece {
+      width: 10px;
+      height: 14px;
+      background: red;
+      position: absolute;
+      top: -10px;
+      opacity: 0.7;
+      animation: fall 3s linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎉 Invitación a la Alborada 🎉</h1>
+    <p>Domingo 8:00 p.m. hasta amanecer en el instituto.<br>Habra juegos, retos, comida y diversión garantizada.</p>
+    <div class="buttons">
+      <button class="accept" id="btnAceptar">Aceptar invitación ✅</button>
+      <button class="reject" id="btnRechazar">Rechazar invitación ❌</button>
+    </div>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    const btnRechazar = document.getElementById("btnRechazar");
+    const btnAceptar = document.getElementById("btnAceptar");
+    const confettiContainer = document.getElementById("confetti");
+
+    // Botón rechazar que se escapa
+    btnRechazar.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - btnRechazar.offsetWidth);
+      const y = Math.random() * (window.innerHeight - btnRechazar.offsetHeight);
+      btnRechazar.style.position = "absolute";
+      btnRechazar.style.left = `${x}px`;
+      btnRechazar.style.top = `${y}px`;
+    });
+
+    // Confeti y redirección a WhatsApp
+    btnAceptar.addEventListener("click", () => {
+      lanzarConfeti();
+
+      // Mensaje y número para WhatsApp
+      const mensaje = encodeURIComponent("ACEPTO LA INVITACIÓN Y ESTARÉ PRESENTE EN SU ACTIVIDAD PROGRAMADA");
+      const url = `https://wa.me/50249561714?text=${mensaje}`;
+      setTimeout(() => {
+        window.open(url, "_blank");
+      }, 1500);
+    });
+
+    function lanzarConfeti() {
+      for (let i = 0; i < 100; i++) {
+        const piece = document.createElement("div");
+        piece.classList.add("confetti-piece");
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor = getRandomColor();
+        piece.style.animationDuration = 2 + Math.random() * 3 + "s";
+        confettiContainer.appendChild(piece);
+
+        setTimeout(() => {
+          piece.remove();
+        }, 5000);
+      }
+    }
+
+    function getRandomColor() {
+      const colors = ["#16a34a","#facc15","#f87171","#60a5fa","#a78bfa","#f472b6","#34d399"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+  </script>
+</body>
+</html>
